@@ -428,8 +428,7 @@ function cargarListas() {
       var v = d[ORIGEN[k]];
       if (Array.isArray(v) && v.length) LISTAS[k] = v; else vacias.push(k.toUpperCase());
     });
-    st.textContent = (vacias.length ? "⚠ LISTAS CARGADAS, PERO SIN DATOS EN: " + vacias.join(", ") : "✔ LISTAS ACTUALIZADAS DESDE SHEETS");
-    st.className = "hint " + (vacias.length ? "est-err" : "est-ok");
+    st.textContent = ""; st.style.display = "none";
   }).catch(function () {
     st.textContent = "⚠ NO SE PUDO CARGAR SHEETS: REVISA REGISTRO_URL (/exec de CODE.GS) Y QUE LA IMPLEMENTACIÓN SEA PÚBLICA"; st.className = "hint est-err";
   });
